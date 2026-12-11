@@ -1,6 +1,7 @@
 import random
 import tkinter as tk
 from tkinter import font as tkfont
+from tkinter import messagebox
 
 # Requiere Pillow:  pip install pillow
 try:
@@ -265,12 +266,37 @@ class Menu(tk.Tk):
         opcion = self.OPCIONES[i]
         if opcion == "Nueva Partida":
             self.jugar()
+        elif opcion == "Continuar":
+            self.continuar()
+        elif opcion == "Opciones":
+            messagebox.showinfo(
+                "Opciones",
+                "Controles\n\n"
+                "Historia: clic, Enter, Espacio o → para avanzar.\n"
+                "Decisiones: teclas 1-5 o clic sobre la opción.\n"
+                "Inventario: I.\n"
+                "Menú: Escape.\n\n"
+                "La partida se guarda automáticamente al avanzar.",
+                parent=self,
+            )
+        elif opcion == "Créditos":
+            messagebox.showinfo(
+                "Créditos",
+                "OMEGA: LA CASA DE LAS CERRADURAS\n\n"
+                "Novela visual de terror psicológico.\n"
+                "Hecha con Python, tkinter y Pillow.\n\n"
+                "Texto y dirección: tu historia original.\n"
+                "Sistemas, guion ampliado y fondos: edición del proyecto.",
+                parent=self,
+            )
         elif opcion == "Salir":
             self.destroy()
-        # Continuar / Opciones / Créditos: pendientes
 
     def jugar(self):
         pass  # main.py lo reemplaza para iniciar la historia
+
+    def continuar(self):
+        pass  # main.py lo reemplaza para cargar la partida guardada
 
 
 if __name__ == "__main__":
